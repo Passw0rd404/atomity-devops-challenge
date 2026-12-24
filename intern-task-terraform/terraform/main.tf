@@ -9,19 +9,11 @@ provider "aws" {
   }
 }
 
-data "http" "my_ip" {
-  count = var.ssh_from_my_ip ? 1 : 0
-  url   = "https://checkip.amazonaws.com"
-}
-
 locals {
-  name     = "intern-task-${var.environment}"
-  app_dir  = "${path.module}/../../intern-task-app"
-  app_port = tonumber(regex("(?m)^EXPOSE\\s+(\\d+)", file("${local.app_dir}/Dockerfile"))[0])
-  ssh_cidrs = toset(compact([
-    var.ssh_cidr,
-    var.ssh_from_my_ip ? "${chomp(data.http.my_ip[0].response_body)}/32" : null,
-  ]))
+  name      = "intern-task-${var.environment}"
+  app_dir   = "${path.module}/../../intern-task-app"
+  app_port  = tonumber(regex("(?m)^EXPOSE\\s+(\\d+)", file("${local.app_dir}/Dockerfile"))[0])
+  ssh_cidrs = toset([var.ssh_cidr])
 }
 
 module "vpc" {

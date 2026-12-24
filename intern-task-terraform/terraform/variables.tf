@@ -27,15 +27,7 @@ variable "ami_id" {
 # Pass at run time with -var
 variable "ssh_public_key" { type = string }
 variable "ssh_cidr" {
-  type    = string
-  default = null
-}
-variable "ssh_from_my_ip" {
-  type    = bool
-  default = false
-
-  validation {
-    condition     = var.ssh_from_my_ip || var.ssh_cidr != null
-    error_message = "Set ssh_from_my_ip=true, ssh_cidr=x.x.x.x/32, or both."
-  }
+  type        = string
+  nullable    = false
+  description = "The one CIDR allowed to SSH, /24 to /32"
 }
